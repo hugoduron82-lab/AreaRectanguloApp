@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AreaRectanguloApp.ViewModels"
+             x:Class="AreaRectanguloApp.Views.MainPage"
+             Title="Calculadora de Área del Rectángulo">
+    
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30">
+            
+            <!-- Título -->
+            <Label Text="Calculadora de Área" 
+                   FontSize="28" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource Primary}"/>
+            
+            <!-- Entrada para la Base -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Base del Rectángulo:" 
+                       FontSize="16"
+                       FontAttributes="Bold"/>
+                <Entry Text="{Binding BaseTexto}" 
+                       Placeholder="Ingrese la base"
+                       Keyboard="Numeric"
+                       FontSize="18"/>
+            </VerticalStackLayout>
+            
+            <!-- Entrada para la Altura -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Altura del Rectángulo:" 
+                       FontSize="16"
+                       FontAttributes="Bold"/>
+                <Entry Text="{Binding AlturaTexto}" 
+                       Placeholder="Ingrese la altura"
+                       Keyboard="Numeric"
+                       FontSize="18"/>
+            </VerticalStackLayout>
+            
+            <!-- Resultado -->
+            <Frame BackgroundColor="{StaticResource Secondary}"
+                    CornerRadius="10"
+                    Padding="20"
+                    HorizontalOptions="Fill">
+                <Label Text="{Binding Resultado}" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="White"/>
+            </Frame>
+            
+            <!-- Botones -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                <Button Text="Calcular Área" 
+                        Command="{Binding CalcularAreaCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        FontSize="18"
+                        HeightRequest="50"
+                        CornerRadius="10"/>
+                
+                <Button Text="Limpiar" 
+                        Grid.Column="1"
+                        Command="{Binding LimpiarCommand}"
+                        BackgroundColor="{StaticResource Gray200}"
+                        TextColor="Black"
+                        FontSize="18"
+                        HeightRequest="50"
+                        CornerRadius="10"/>
+            </Grid>
+            
+            <!-- Información adicional -->
+            <Frame BorderColor="{StaticResource Gray300}"
+                    CornerRadius="10"
+                    Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Fórmula del área:" 
+                           FontSize="16"
+                           FontAttributes="Bold"/>
+                    <Label Text="Área = Base × Altura" 
+                           FontSize="18"
+                           FontAttributes="Italic"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Ingrese valores en las mismas unidades" 
+                           FontSize="14"
+                           TextColor="{StaticResource Gray500}"/>
+                </VerticalStackLayout>
+            </Frame>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+    
+</ContentPage>
